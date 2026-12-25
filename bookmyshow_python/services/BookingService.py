@@ -1,21 +1,20 @@
-"""Services for BookMyShow LLD."""
-
-from __future__ import annotations
-
 import uuid
 from datetime import datetime, timezone
 
-from bookmyshow_python.enums import BookingStatus, SeatStatus
-from bookmyshow_python.exceptions import InvalidBookingStateException, SeatUnavailableException
-from bookmyshow_python.models import Booking, Seat, Show, ShowSeat, User
-from bookmyshow_python.providers import SeatLockProvider
-from bookmyshow_python.strategies import PricingStrategy
-
-
-class PaymentService:
-    def process_payment(self, booking: Booking) -> bool:
-        print(f"Payment for amount {booking.total_amount} successful.")
-        return True
+from bookmyshow_python.enums.BookingStatus import BookingStatus
+from bookmyshow_python.enums.SeatStatus import SeatStatus
+from bookmyshow_python.exceptions.InvalidBookingStateException import (
+    InvalidBookingStateException,
+)
+from bookmyshow_python.exceptions.SeatUnavailableException import SeatUnavailableException
+from bookmyshow_python.models.Booking import Booking
+from bookmyshow_python.models.Seat import Seat
+from bookmyshow_python.models.Show import Show
+from bookmyshow_python.models.ShowSeat import ShowSeat
+from bookmyshow_python.models.User import User
+from bookmyshow_python.providers.SeatLockProvider import SeatLockProvider
+from bookmyshow_python.services.PaymentService import PaymentService
+from bookmyshow_python.strategies.PricingStrategy import PricingStrategy
 
 
 class BookingService:

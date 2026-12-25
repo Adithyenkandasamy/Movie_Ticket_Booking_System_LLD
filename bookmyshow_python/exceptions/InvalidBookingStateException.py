@@ -1,0 +1,2 @@
+class InvalidBookingStateException(Exception):
+    pass

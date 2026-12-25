@@ -1,14 +1,13 @@
-"""Unit and concurrency tests for BookMyShow LLD."""
-
-from __future__ import annotations
-
 import threading
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 
 from bookmyshow_python.enums import BookingStatus, SeatStatus, SeatType
-from bookmyshow_python.exceptions import InvalidBookingStateException, SeatUnavailableException
+from bookmyshow_python.exceptions import (
+    InvalidBookingStateException,
+    SeatUnavailableException,
+)
 from bookmyshow_python.models import Cinema, Movie, Screen, Seat, Show, ShowSeat, User
 from bookmyshow_python.providers import InMemorySeatLockProvider
 from bookmyshow_python.services import BookingService, PaymentService

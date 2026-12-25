@@ -1,1 +1,1 @@
-"""BookMyShow LLD in Python (ported from Code-N-Code JAVA/bookmyshow)."""
+"""BookMyShow LLD in Python matching the Java package structure."""

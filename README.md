@@ -19,7 +19,7 @@ Low-Level Design (LLD) implementation of **BookMyShow** in both **Java** (`bookm
 
 Run the demo:
 ```bash
-python3 -m bookmyshow_python.main
+python3 -m bookmyshow_python.Main
 ```
 
 Run the test suite:

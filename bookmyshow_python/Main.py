@@ -1,15 +1,20 @@
-"""Demo driver matching Code-N-Code JAVA/bookmyshow/Main.java."""
-
-from __future__ import annotations
-
 import time
 
-from bookmyshow_python.enums import SeatStatus, SeatType
-from bookmyshow_python.exceptions import SeatUnavailableException
-from bookmyshow_python.models import Cinema, Movie, Screen, Seat, Show, ShowSeat, User
-from bookmyshow_python.providers import InMemorySeatLockProvider
-from bookmyshow_python.services import BookingService, PaymentService
-from bookmyshow_python.strategies import DefaultPricingStrategy, WeekendPricingStrategy
+from bookmyshow_python.enums.SeatStatus import SeatStatus
+from bookmyshow_python.enums.SeatType import SeatType
+from bookmyshow_python.exceptions.SeatUnavailableException import SeatUnavailableException
+from bookmyshow_python.models.Cinema import Cinema
+from bookmyshow_python.models.Movie import Movie
+from bookmyshow_python.models.Screen import Screen
+from bookmyshow_python.models.Seat import Seat
+from bookmyshow_python.models.Show import Show
+from bookmyshow_python.models.ShowSeat import ShowSeat
+from bookmyshow_python.models.User import User
+from bookmyshow_python.providers.InMemorySeatLockProvider import InMemorySeatLockProvider
+from bookmyshow_python.services.BookingService import BookingService
+from bookmyshow_python.services.PaymentService import PaymentService
+from bookmyshow_python.strategies.DefaultPricingStrategy import DefaultPricingStrategy
+from bookmyshow_python.strategies.WeekendPricingStrategy import WeekendPricingStrategy
 
 
 def main() -> None:
