@@ -16,9 +16,7 @@ from bookmyshow_python.services.PaymentService import PaymentService
 from bookmyshow_python.strategies.DefaultPricingStrategy import DefaultPricingStrategy
 from bookmyshow_python.strategies.WeekendPricingStrategy import WeekendPricingStrategy
 
-
 def main() -> None:
-    # 1. Setup Users, Movie, Cinema, Screen, Seats, and Show
     alice = User("U101", "Alice", "alice@example.com")
     bob = User("U102", "Bob", "bob@example.com")
 
@@ -34,20 +32,15 @@ def main() -> None:
     now_ms = int(time.time() * 1000)
     show = Show("SHOW100", movie, screen, now_ms, now_ms + 9_000_000)
 
-    # Map physical seats to show seats
     show_seat1 = ShowSeat("SS1", show.id, seat1, SeatStatus.AVAILABLE, 200.0)
     show_seat2 = ShowSeat("SS2", show.id, seat2, SeatStatus.AVAILABLE, 400.0)
     show_seat3 = ShowSeat("SS3", show.id, seat3, SeatStatus.AVAILABLE, 200.0)
 
-    # System Providers & Services setup
-    lock_provider = InMemorySeatLockProvider(300)  # 5-minute lock TTL
+    lock_provider = InMemorySeatLockProvider(300)
     pricing_strategy = DefaultPricingStrategy()
     payment_service = PaymentService()
     booking_service = BookingService(lock_provider, pricing_strategy, payment_service)
 
-    # ----------------------------------------------------
-    # 2. SCENARIO 1: ALICE SUCCESSFULLY BOOKS SEATS SS1 & SS2
-    # ----------------------------------------------------
     print("--- SCENARIO 1: Alice creates a booking ---")
     alice_booking = booking_service.create_booking(alice, show, [show_seat1, show_seat2])
     print("Booking Created for Alice!")
@@ -64,9 +57,6 @@ def main() -> None:
     print(f"Seat 2 Status  : {show_seat2.status.value}")
     print()
 
-    # ----------------------------------------------------
-    # 3. SCENARIO 2: BOB TRIES TO BOOK THE ALREADY BOOKED SEAT SS1
-    # ----------------------------------------------------
     print("--- SCENARIO 2: Bob attempts to book already booked seat (SS1) ---")
     try:
         booking_service.create_booking(bob, show, [show_seat1, show_seat3])
@@ -74,9 +64,6 @@ def main() -> None:
         print(f"Expected Failure: {exc}")
     print()
 
-    # ----------------------------------------------------
-    # 4. SCENARIO 3: BOB SUCCESSFULLY BOOKS REMAINING SEAT SS3
-    # ----------------------------------------------------
     print("--- SCENARIO 3: Bob books available seat (SS3) ---")
     bob_booking = booking_service.create_booking(bob, show, [show_seat3])
     print("Booking Created for Bob!")
@@ -87,9 +74,6 @@ def main() -> None:
     print(f"Seat 3 Status  : {show_seat3.status.value}")
     print()
 
-    # ----------------------------------------------------
-    # 5. SCENARIO 4: DEMONSTRATING OPEN/CLOSED PRINCIPLE (SURGE PRICING)
-    # ----------------------------------------------------
     print("--- SCENARIO 4: Applying Weekend Surge Pricing (1.5x) ---")
     surge_pricing = WeekendPricingStrategy(1.5)
     surge_booking_service = BookingService(lock_provider, surge_pricing, payment_service)
@@ -100,7 +84,6 @@ def main() -> None:
     surge_booking = surge_booking_service.create_booking(alice, show, [show_seat4])
     print("Base Seat Price       : $400.0")
     print(f"Calculated Price (1.5x): ${surge_booking.total_amount}")
-
 
 if __name__ == "__main__":
     main()

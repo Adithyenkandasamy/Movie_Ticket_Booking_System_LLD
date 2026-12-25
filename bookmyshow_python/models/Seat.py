@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from bookmyshow_python.enums.SeatType import SeatType
 
-
 @dataclass
 class Seat:
     id: str

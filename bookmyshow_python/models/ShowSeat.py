@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from bookmyshow_python.enums.SeatStatus import SeatStatus
 from bookmyshow_python.models.Seat import Seat
 
-
 @dataclass
 class ShowSeat:
     id: str

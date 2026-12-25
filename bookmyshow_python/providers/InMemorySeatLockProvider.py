@@ -8,7 +8,6 @@ from bookmyshow_python.models.Show import Show
 from bookmyshow_python.models.User import User
 from bookmyshow_python.providers.SeatLockProvider import SeatLockProvider
 
-
 class InMemorySeatLockProvider(SeatLockProvider):
     def __init__(self, lock_timeout_in_seconds: int) -> None:
         self._lock_timeout_in_seconds = lock_timeout_in_seconds
@@ -26,14 +25,12 @@ class InMemorySeatLockProvider(SeatLockProvider):
         with self._get_show_monitor(show.id):
             show_locks = self._locks.setdefault(show.id, {})
 
-            # Step 1: Pre-validation - check if any seat is already locked and valid
             for seat in seats:
                 if self._is_seat_locked(show_locks, seat, user):
                     raise SeatUnavailableException(
                         f"Seat {seat.id} is temporarily locked by another user."
                     )
 
-            # Step 2: Atomic lock acquisition
             now = datetime.now(timezone.utc)
             for seat in seats:
                 lock = SeatLock(

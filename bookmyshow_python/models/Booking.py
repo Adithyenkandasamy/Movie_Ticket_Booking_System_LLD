@@ -6,7 +6,6 @@ from bookmyshow_python.models.Show import Show
 from bookmyshow_python.models.ShowSeat import ShowSeat
 from bookmyshow_python.models.User import User
 
-
 @dataclass
 class Booking:
     id: str

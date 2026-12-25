@@ -1,7 +1,6 @@
 from dataclasses import dataclass, field
 from bookmyshow_python.models.Seat import Seat
 
-
 @dataclass
 class Screen:
     id: str
