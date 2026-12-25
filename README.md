@@ -17,20 +17,6 @@ Low-Level Design (LLD) implementation of **BookMyShow** in both **Java** (`bookm
 
 ## Run Python (`bookmyshow_python/`)
 
-Run the demo:
 ```bash
 python3 -m bookmyshow_python.Main
-```
-
-Run the test suite:
-```bash
-python3 -m unittest discover -s bookmyshow_python/tests -v
-```
-
-## Run Java (`bookmyshow_java/`)
-
-```bash
-mkdir -p out
-javac -d out $(find bookmyshow_java -name "*.java")
-java -cp out bookmyshow.Main
 ```
