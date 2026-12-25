@@ -1,50 +1,30 @@
-# Movie Booking System (LLD)
+# BookMyShow — Movie Ticket Booking System (LLD)
 
-Low-Level Design (LLD) implementation of a **Movie Booking System** in **Python 3.12**, built with thread-safe temporary seat locking, `ShowSeat` state tracking, and the Strategy Pattern for payments.
+Low-Level Design (LLD) implementation of **BookMyShow** in **Python 3.12**, ported directly from **Code-N-Code's LLD Masterclass**.
 
-## Reference
+## References
 
-- [L17: Movie Booking System | Low Level Design — Code-N-Code (YouTube)](https://youtu.be/1nLhwk0rDYo?si=R9Qez8RLvuw9hOrz)
+- **GitHub Source**: [Code-N-Code/codencode-lld-masterclass — `JAVA/bookmyshow`](https://github.com/Code-N-Code/codencode-lld-masterclass/tree/main/JAVA/bookmyshow)
+- **YouTube Lecture**: [L17: Movie Booking System | Low Level Design — Code-N-Code](https://youtu.be/1nLhwk0rDYo?si=R9Qez8RLvuw9hOrz)
 
-## Architecture & Design
+## Architecture
 
-- **Models** (`movie_booking_system/models.py`):
-  - Infrastructure: `Movie`, `Theatre`, `Screen`, `Seat` (`SILVER`, `GOLD`, `RECLINER`)
-  - Transactional: `Show`, `ShowSeat` (`FREE`, `LOCKED`, `RESERVED`), `SeatLock`, `Booking` (`PENDING`, `CONFIRMED`, `CANCELLED`, `EXPIRED`), `PaymentDetails`
-- **Concurrency & Seat Locking** (`movie_booking_system/lock_manager.py`):
-  - `LockManager`: Per-show `RLock` with atomic all-or-nothing seat locking, lock ownership validation, and automatic TTL expiration.
-- **Payment Strategy** (`movie_booking_system/payment.py`):
-  - `PaymentStrategy` interface with `CreditCardPayment`, `UpiPayment`, and `NetbankingPayment`.
-- **Services & App Facade** (`movie_booking_system/services.py`, `movie_booking_system/app.py`):
-  - `CatalogService` (movies, theatres, screens, seats, shows, search by movie & city)
-  - `BookingService` (initiate booking with seat lock, confirm with payment, cancel, release/expire)
-  - `MovieBookingApp` facade and end-to-end demo.
-
-## Project Structure
-
-```text
-.
-├── movie_booking_system/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── exceptions.py
-│   ├── lock_manager.py
-│   ├── models.py
-│   ├── payment.py
-│   ├── services.py
-│   └── tests/
-│       └── test_movie_booking.py
-└── README.md
-```
+- **Enums** (`bookmyshow/enums.py`): `BookingStatus`, `SeatStatus`, `SeatType`
+- **Exceptions** (`bookmyshow/exceptions.py`): `InvalidBookingStateException`, `SeatUnavailableException`
+- **Models** (`bookmyshow/models.py`): `User`, `Movie`, `Seat`, `Screen`, `Cinema`, `Show`, `ShowSeat`, `SeatLock`, `Booking`
+- **Pricing Strategies** (`bookmyshow/strategies.py`): `PricingStrategy`, `DefaultPricingStrategy`, `WeekendPricingStrategy`
+- **Seat Lock Provider** (`bookmyshow/providers.py`): `SeatLockProvider`, `InMemorySeatLockProvider` (per-show `RLock`, atomic all-or-nothing seat locking, TTL expiration)
+- **Services** (`bookmyshow/services.py`): `BookingService`, `PaymentService`
+- **Demo & Tests**: `bookmyshow/main.py`, `bookmyshow/tests/test_bookmyshow.py`
 
 ## Run Demo & Tests
 
 Run the demo:
 ```bash
-python3 -m movie_booking_system.app
+python3 -m bookmyshow.main
 ```
 
 Run the test suite:
 ```bash
-python3 -m unittest discover -s movie_booking_system/tests -v
+python3 -m unittest discover -s bookmyshow/tests -v
 ```
