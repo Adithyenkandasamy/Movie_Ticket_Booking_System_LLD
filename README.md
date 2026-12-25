@@ -1,30 +1,36 @@
 # BookMyShow — Movie Ticket Booking System (LLD)
 
-Low-Level Design (LLD) implementation of **BookMyShow** in **Python 3.12**, ported directly from **Code-N-Code's LLD Masterclass**.
+Low-Level Design (LLD) implementation of **BookMyShow** in both **Java** (`bookmyshow_java/`) and **Python** (`bookmyshow_python/`), based on **Code-N-Code's LLD Masterclass**.
 
 ## References
 
 - **GitHub Source**: [Code-N-Code/codencode-lld-masterclass — `JAVA/bookmyshow`](https://github.com/Code-N-Code/codencode-lld-masterclass/tree/main/JAVA/bookmyshow)
 - **YouTube Lecture**: [L17: Movie Booking System | Low Level Design — Code-N-Code](https://youtu.be/1nLhwk0rDYo?si=R9Qez8RLvuw9hOrz)
 
-## Architecture
+## Project Structure
 
-- **Enums** (`bookmyshow/enums.py`): `BookingStatus`, `SeatStatus`, `SeatType`
-- **Exceptions** (`bookmyshow/exceptions.py`): `InvalidBookingStateException`, `SeatUnavailableException`
-- **Models** (`bookmyshow/models.py`): `User`, `Movie`, `Seat`, `Screen`, `Cinema`, `Show`, `ShowSeat`, `SeatLock`, `Booking`
-- **Pricing Strategies** (`bookmyshow/strategies.py`): `PricingStrategy`, `DefaultPricingStrategy`, `WeekendPricingStrategy`
-- **Seat Lock Provider** (`bookmyshow/providers.py`): `SeatLockProvider`, `InMemorySeatLockProvider` (per-show `RLock`, atomic all-or-nothing seat locking, TTL expiration)
-- **Services** (`bookmyshow/services.py`): `BookingService`, `PaymentService`
-- **Demo & Tests**: `bookmyshow/main.py`, `bookmyshow/tests/test_bookmyshow.py`
+```text
+.
+├── bookmyshow_java/        # Java implementation (package bookmyshow)
+└── bookmyshow_python/      # Python 3.12 port + unit/concurrency tests
+```
 
-## Run Demo & Tests
+## Run Python (`bookmyshow_python/`)
 
 Run the demo:
 ```bash
-python3 -m bookmyshow.main
+python3 -m bookmyshow_python.main
 ```
 
 Run the test suite:
 ```bash
-python3 -m unittest discover -s bookmyshow/tests -v
+python3 -m unittest discover -s bookmyshow_python/tests -v
+```
+
+## Run Java (`bookmyshow_java/`)
+
+```bash
+mkdir -p out
+javac -d out $(find bookmyshow_java -name "*.java")
+java -cp out bookmyshow.Main
 ```

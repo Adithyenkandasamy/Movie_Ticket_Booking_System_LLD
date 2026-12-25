@@ -5,11 +5,11 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 
-from bookmyshow.enums import BookingStatus, SeatStatus
-from bookmyshow.exceptions import InvalidBookingStateException, SeatUnavailableException
-from bookmyshow.models import Booking, Seat, Show, ShowSeat, User
-from bookmyshow.providers import SeatLockProvider
-from bookmyshow.strategies import PricingStrategy
+from bookmyshow_python.enums import BookingStatus, SeatStatus
+from bookmyshow_python.exceptions import InvalidBookingStateException, SeatUnavailableException
+from bookmyshow_python.models import Booking, Seat, Show, ShowSeat, User
+from bookmyshow_python.providers import SeatLockProvider
+from bookmyshow_python.strategies import PricingStrategy
 
 
 class PaymentService:

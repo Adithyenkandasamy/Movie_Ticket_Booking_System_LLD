@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import time
 
-from bookmyshow.enums import SeatStatus, SeatType
-from bookmyshow.exceptions import SeatUnavailableException
-from bookmyshow.models import Cinema, Movie, Screen, Seat, Show, ShowSeat, User
-from bookmyshow.providers import InMemorySeatLockProvider
-from bookmyshow.services import BookingService, PaymentService
-from bookmyshow.strategies import DefaultPricingStrategy, WeekendPricingStrategy
+from bookmyshow_python.enums import SeatStatus, SeatType
+from bookmyshow_python.exceptions import SeatUnavailableException
+from bookmyshow_python.models import Cinema, Movie, Screen, Seat, Show, ShowSeat, User
+from bookmyshow_python.providers import InMemorySeatLockProvider
+from bookmyshow_python.services import BookingService, PaymentService
+from bookmyshow_python.strategies import DefaultPricingStrategy, WeekendPricingStrategy
 
 
 def main() -> None:

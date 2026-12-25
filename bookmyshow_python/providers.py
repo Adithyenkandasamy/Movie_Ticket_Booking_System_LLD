@@ -6,8 +6,8 @@ import threading
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
 
-from bookmyshow.exceptions import SeatUnavailableException
-from bookmyshow.models import Seat, SeatLock, Show, User
+from bookmyshow_python.exceptions import SeatUnavailableException
+from bookmyshow_python.models import Seat, SeatLock, Show, User
 
 
 class SeatLockProvider(ABC):

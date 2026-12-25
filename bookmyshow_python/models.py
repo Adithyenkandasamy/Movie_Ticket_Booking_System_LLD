@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
-from bookmyshow.enums import BookingStatus, SeatStatus, SeatType
+from bookmyshow_python.enums import BookingStatus, SeatStatus, SeatType
 
 
 @dataclass

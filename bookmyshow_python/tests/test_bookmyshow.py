@@ -7,12 +7,12 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 
-from bookmyshow.enums import BookingStatus, SeatStatus, SeatType
-from bookmyshow.exceptions import InvalidBookingStateException, SeatUnavailableException
-from bookmyshow.models import Cinema, Movie, Screen, Seat, Show, ShowSeat, User
-from bookmyshow.providers import InMemorySeatLockProvider
-from bookmyshow.services import BookingService, PaymentService
-from bookmyshow.strategies import DefaultPricingStrategy, WeekendPricingStrategy
+from bookmyshow_python.enums import BookingStatus, SeatStatus, SeatType
+from bookmyshow_python.exceptions import InvalidBookingStateException, SeatUnavailableException
+from bookmyshow_python.models import Cinema, Movie, Screen, Seat, Show, ShowSeat, User
+from bookmyshow_python.providers import InMemorySeatLockProvider
+from bookmyshow_python.services import BookingService, PaymentService
+from bookmyshow_python.strategies import DefaultPricingStrategy, WeekendPricingStrategy
 
 
 class BookMyShowTest(unittest.TestCase):

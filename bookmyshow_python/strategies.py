@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from bookmyshow.models import ShowSeat
+from bookmyshow_python.models import ShowSeat
 
 
 class PricingStrategy(ABC):
