@@ -11,7 +11,7 @@ from bookmyshow.exceptions import (
     NotFoundException,
     SeatPermanentlyUnavailableException,
 )
-from bookmyshow.models import Booking, Movie, Screen, Seat, SeatCategory, Show, Theatre
+from bookmyshow.models import Booking, Movie, Payment, PaymentStatus, Screen, Seat, SeatCategory, Show, Theatre
 from bookmyshow.providers import SeatLockProvider
 
 
@@ -213,24 +213,48 @@ class PaymentsService:
         self._seat_lock_provider = seat_lock_provider
         self._booking_service = booking_service
         self._booking_failures: dict[str, int] = {}
+        self._payments: dict[str, list[Payment]] = {}
         self._lock = threading.Lock()
 
-    def process_payment_success(self, booking: Booking, user_id: str) -> None:
+    def process_payment_success(self, booking: Booking, user_id: str) -> Payment:
         self._booking_service.confirm_booking(booking, user_id)
+        payment = Payment(
+            id=str(uuid.uuid4()),
+            booking_id=booking.id,
+            user_id=user_id,
+            amount=booking.total_amount,
+            status=PaymentStatus.SUCCESS,
+        )
+        with self._lock:
+            self._payments.setdefault(booking.id, []).append(payment)
+        return payment
 
-    def process_payment_failed(self, booking: Booking, user_id: str) -> None:
+    def process_payment_failed(self, booking: Booking, user_id: str) -> Payment:
         if booking.user_id != user_id:
             raise BadRequestException(f"Booking does not belong to user: {user_id}")
 
+        payment = Payment(
+            id=str(uuid.uuid4()),
+            booking_id=booking.id,
+            user_id=user_id,
+            amount=booking.total_amount,
+            status=PaymentStatus.FAILED,
+        )
         with self._lock:
             failures = self._booking_failures.get(booking.id, 0) + 1
             self._booking_failures[booking.id] = failures
+            self._payments.setdefault(booking.id, []).append(payment)
 
         if failures > self._allowed_retries:
             self._seat_lock_provider.unlock_seats(
                 booking.show, list(booking.seats_booked), user_id
             )
             booking.expire_booking()
+        return payment
 
     def get_failure_count(self, booking: Booking) -> int:
         return self._booking_failures.get(booking.id, 0)
+
+    def get_payments_for_booking(self, booking_id: str) -> list[Payment]:
+        with self._lock:
+            return list(self._payments.get(booking_id, []))

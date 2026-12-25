@@ -27,6 +27,22 @@ class BookingStatus(Enum):
     CANCELLED = "CANCELLED"
 
 
+class PaymentStatus(Enum):
+    PENDING = "PENDING"
+    SUCCESS = "SUCCESS"
+    FAILED = "FAILED"
+
+
+@dataclass(frozen=True)
+class Payment:
+    id: str
+    booking_id: str
+    user_id: str
+    amount: float
+    status: PaymentStatus
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 @dataclass(frozen=True)
 class User:
     id: str

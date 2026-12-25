@@ -2,9 +2,10 @@
 
 Low-Level Design (LLD) implementation of a **BookMyShow-style Movie Ticket Booking System** in both **Java** and **Python**, featuring thread-safe temporary seat locking, concurrency control, payment retry handling, and a clean layered architecture.
 
-## Reference
+## References
 
 - [Low Level Design for BookMyShow — Shivansh Dubey (Medium)](https://dev-shivansh95.medium.com/low-level-design-for-bookmyshow-8db8465e560a)
+- [L17: Movie Booking System | Low Level Design — Code-N-Code (YouTube)](https://youtu.be/1nLhwk0rDYo?si=R9Qez8RLvuw9hOrz)
 
 ## Architecture
 

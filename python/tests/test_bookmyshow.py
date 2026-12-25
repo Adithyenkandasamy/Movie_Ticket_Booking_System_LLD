@@ -19,7 +19,7 @@ from bookmyshow.exceptions import (
     SeatPermanentlyUnavailableException,
     SeatTemporarilyUnavailableException,
 )
-from bookmyshow.models import BookingStatus, SeatCategory
+from bookmyshow.models import BookingStatus, PaymentStatus, SeatCategory
 from bookmyshow.providers import InMemorySeatLockProvider
 from bookmyshow.services import (
     BookingService,
@@ -84,6 +84,9 @@ class BookMyShowTestCase(unittest.TestCase):
         booking = self.booking_ctrl.get_booking(booking_id)
         self.assertEqual(booking.booking_status, BookingStatus.CONFIRMED)
         self.assertEqual(booking.total_amount, 500.0)
+        payments = self.payments_service.get_payments_for_booking(booking_id)
+        self.assertEqual(len(payments), 1)
+        self.assertEqual(payments[0].status, PaymentStatus.SUCCESS)
 
         with self.assertRaises(SeatPermanentlyUnavailableException):
             self.booking_ctrl.create_booking("u2", self.show_id, [self.seats[0]])
