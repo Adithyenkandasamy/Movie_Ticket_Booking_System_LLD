@@ -1,45 +1,50 @@
-# Movie Ticket Booking System (BookMyShow LLD)
+# Movie Booking System (LLD)
 
-Low-Level Design (LLD) implementation of a **BookMyShow-style Movie Ticket Booking System** in both **Java** and **Python**, featuring thread-safe temporary seat locking, concurrency control, payment retry handling, and a clean layered architecture.
+Low-Level Design (LLD) implementation of a **Movie Booking System** in **Python 3.12**, built with thread-safe temporary seat locking, `ShowSeat` state tracking, and the Strategy Pattern for payments.
 
-## References
+## Reference
 
-- [Low Level Design for BookMyShow — Shivansh Dubey (Medium)](https://dev-shivansh95.medium.com/low-level-design-for-bookmyshow-8db8465e560a)
 - [L17: Movie Booking System | Low Level Design — Code-N-Code (YouTube)](https://youtu.be/1nLhwk0rDYo?si=R9Qez8RLvuw9hOrz)
 
-## Architecture
+## Architecture & Design
 
-- **Controllers**: `MovieController`, `TheatreController`, `ShowController`, `BookingController`, `PaymentsController`
-- **Services**: `MovieService`, `TheatreService`, `ShowService`, `SeatAvailabilityService`, `BookingService`, `PaymentsService`
-- **Providers**: `SeatLockProvider`, `InMemorySeatLockProvider` (atomic all-or-nothing per-show seat locking with TTL expiration)
-- **Models**: `User`, `Movie`, `Theatre`, `Screen`, `Show`, `Seat`, `SeatCategory`, `SeatLock`, `Booking`, `BookingStatus`
-- **Exceptions**: `NotFoundException`, `BadRequestException`, `InvalidStateException`, `SeatTemporarilyUnavailableException`, `SeatPermanentlyUnavailableException`
+- **Models** (`movie_booking_system/models.py`):
+  - Infrastructure: `Movie`, `Theatre`, `Screen`, `Seat` (`SILVER`, `GOLD`, `RECLINER`)
+  - Transactional: `Show`, `ShowSeat` (`FREE`, `LOCKED`, `RESERVED`), `SeatLock`, `Booking` (`PENDING`, `CONFIRMED`, `CANCELLED`, `EXPIRED`), `PaymentDetails`
+- **Concurrency & Seat Locking** (`movie_booking_system/lock_manager.py`):
+  - `LockManager`: Per-show `RLock` with atomic all-or-nothing seat locking, lock ownership validation, and automatic TTL expiration.
+- **Payment Strategy** (`movie_booking_system/payment.py`):
+  - `PaymentStrategy` interface with `CreditCardPayment`, `UpiPayment`, and `NetbankingPayment`.
+- **Services & App Facade** (`movie_booking_system/services.py`, `movie_booking_system/app.py`):
+  - `CatalogService` (movies, theatres, screens, seats, shows, search by movie & city)
+  - `BookingService` (initiate booking with seat lock, confirm with payment, cancel, release/expire)
+  - `MovieBookingApp` facade and end-to-end demo.
 
 ## Project Structure
 
 ```text
 .
-├── src/com/bookmyshow/     # Java 21 implementation
-└── python/
-    ├── bookmyshow/         # Python 3.12 implementation
-    └── tests/              # Unit & concurrency tests
+├── movie_booking_system/
+│   ├── __init__.py
+│   ├── app.py
+│   ├── exceptions.py
+│   ├── lock_manager.py
+│   ├── models.py
+│   ├── payment.py
+│   ├── services.py
+│   └── tests/
+│       └── test_movie_booking.py
+└── README.md
 ```
 
-## Running the Python Implementation
+## Run Demo & Tests
 
 Run the demo:
 ```bash
-PYTHONPATH=python python3 -m bookmyshow.main
+python3 -m movie_booking_system.app
 ```
 
 Run the test suite:
 ```bash
-PYTHONPATH=python python3 -m unittest discover -s python/tests -v
-```
-
-## Running the Java Implementation
-
-```bash
-javac -d out $(find src -name "*.java")
-java -cp out com.bookmyshow.Main
+python3 -m unittest discover -s movie_booking_system/tests -v
 ```
